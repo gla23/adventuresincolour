@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.adventuresincolour.co.uk/sitemap.xml

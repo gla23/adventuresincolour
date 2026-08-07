@@ -1,0 +1,10 @@
+.DS_Store
+*.log
+
+# Original Wix scrape, kept on disk as reference but not committed.
+# Delete these folders once you're happy with the rebuild.
+browser.sentry-cdn.com/
+siteassets.parastorage.com/
+static.parastorage.com/
+static.wixstatic.com/
+www.adventuresincolour.co.uk/
