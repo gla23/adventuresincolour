@@ -14,9 +14,11 @@
      Duase Light Display-> Julius Sans One  light, wide, and unicase: its
                                             lowercase sit at cap height, the
                                             defining trait of Duase
-     Thesignature       -> Great Vibes      slanted script with looped
-                                            ascenders, heavy enough to stay
-                                            legible in white over the banner
+     Thesignature       -> Parisienne       slanted signature script with
+                                            clear, legible capitals. Great
+                                            Vibes was tried first but its swash
+                                            capitals obscure the initials, and
+                                            this is a person's name.
 
    Loaded via the <link> in each page's <head>. See README for swapping these
    or moving to self-hosted files.
@@ -36,14 +38,20 @@
   --white:         #FFFFFF;
 
   --font-display: 'Julius Sans One', 'Poppins', system-ui, sans-serif;
-  --font-script:  'Great Vibes', cursive;
+  --font-script:  'Parisienne', cursive;
   --font-body:    'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  /* Great Vibes has a smaller optical size than Thesignature did, so the
-     script headings need a nudge to hold the same presence. */
-  --script-scale: 1.15;
+  /* Parisienne is optically smaller than Thesignature was, so the script
+     lines need a nudge to hold the same presence. */
+  --script-scale: 1.08;
+  /* Banner line — sized to sit on a single line at full width */
+  --banner-script-size: clamp(1.6rem, 0.6rem + 3.4vw, 3.75rem);
 
   --weight-bold: 600;   /* Poppins 600 reads closer to Garet Book than 700 */
+
+  /* Signature placement, from the original's 129px offset in an 859px box */
+  --signature-offset:  -9%;
+  --signature-overlap: -0.32em;   /* negative: title tucks under the script */
 
   --measure: 1100px;   /* max content width */
   --gutter: clamp(1.25rem, 5vw, 3rem);
@@ -57,6 +65,9 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
+  /* Containing block for the gradient columns. Without this they'd resolve
+     against the viewport and only ever be one screen tall. */
+  position: relative;
   font-family: var(--font-body);
   font-size: clamp(1rem, 0.95rem + 0.25vw, 1.1875rem);  /* ~16 -> 19px */
   line-height: 1.65;
@@ -133,14 +144,23 @@ a { color: var(--indigo); }
   text-align: center;
   padding: 2.5rem var(--gutter) 1.5rem;
   background: var(--white);
+  /* Sits inside the content column so the gradient shows either side of it,
+     rather than covering the gutter with a full-bleed white band. */
+  max-width: var(--measure);
+  margin-inline: auto;
 }
 
+/* Duase was unicase — lowercase drawn at full cap height, so the original
+   wordmark reads as evenly-sized capitals. Julius Sans One renders lowercase
+   as *smaller* small-caps, which looks uneven, so force real capitals to get
+   the original's single-height look. The name below is deliberately exempt. */
 .site-title {
   font-family: var(--font-display);
   font-weight: normal;
   font-size: clamp(2.25rem, 1.2rem + 4.5vw, 3.9375rem);  /* -> 63px */
   line-height: 1.1;
   letter-spacing: 0.05em;
+  text-transform: uppercase;
   color: var(--indigo);
   margin: 0;
 }
@@ -151,18 +171,33 @@ a { color: var(--indigo); }
   font-family: var(--font-display);
   font-size: clamp(0.75rem, 0.65rem + 0.4vw, 1.125rem);  /* -> 18px */
   letter-spacing: 0.15em;
+  text-transform: uppercase;
   color: var(--indigo);
   margin: 0.5rem 0 0;
 }
 
+/* In the original the signature shares a grid cell with the title, offset
+   left:129px inside an 859px box — about 9% left of centre — and starting
+   above it, so the script overlaps the top of the wordmark. Reproduced here
+   by placing it first in source order and pulling the title up underneath it.
+   Both offsets are tokens so they're easy to nudge. */
 .site-signature {
+  position: relative;
+  left: var(--signature-offset);
   font-family: var(--font-script);
   font-weight: normal;
   font-size: calc(clamp(2rem, 1rem + 4vw, 3.6875rem) * var(--script-scale));  /* -> 59px */
   line-height: 1;
   letter-spacing: 0.05em;
   color: var(--periwinkle);
-  margin: 0.25rem 0 0;
+  margin: 0 0 var(--signature-overlap);
+  z-index: 2;
+}
+
+/* Straight stack on narrow screens — the offset only reads as intentional
+   when there's room for it. */
+@media (max-width: 700px) {
+  .site-signature { left: 0; margin-bottom: 0.1em; }
 }
 
 /* --- Navigation ----------------------------------------------------------- */
@@ -224,24 +259,20 @@ a { color: var(--indigo); }
 .banner {
   position: relative;
   z-index: 1;
-  min-height: clamp(150px, 22vw, 310px);
-  display: grid;
-  place-items: center;
-  padding: 2rem var(--gutter);
-  text-align: center;
+  /* Matches the original's 980px canvas rather than bleeding full-width, so
+     the gradient columns stay visible either side of it. */
+  max-width: var(--measure);
+  margin-inline: auto;
+  min-height: clamp(180px, 28vw, 348px);
+  display: flex;
+  align-items: flex-end;   /* band sits on the bottom edge, not centred */
   background-color: var(--indigo);
-  /* Three stacked layers, top to bottom:
-       1. a scrim, so the white script stays legible over a busy photo
-       2. the real photo (2480x2000)
-       3. banner-LOWRES.jpg — Wix's 58x47 blurred loading placeholder, the
-          only version the site scrape captured
-
-     Layer 2 doesn't exist until you run tools/fetch-missing-images.sh. A
-     background layer that 404s is simply not painted, so until then layer 3
-     shows through and the banner looks soft rather than broken. Once
-     banner.jpg lands it takes over automatically — no CSS change needed. */
+  /* Photo only — the tint belongs to the band, not the whole image.
+     banner.jpg doesn't exist until you run tools/fetch-missing-images.sh. A
+     background layer that 404s isn't painted, so until then the blurred
+     placeholder shows through and the band's 28% tint is invisible against
+     it. Once banner.jpg lands, both come right with no CSS change. */
   background-image:
-    linear-gradient(120deg, rgba(82, 96, 152, 0.45), rgba(90, 107, 176, 0.40)),
     url('/assets/img/banner.jpg'),
     url('/assets/img/banner-LOWRES.jpg');
   background-size: cover;
@@ -249,13 +280,21 @@ a { color: var(--indigo); }
   overflow: hidden;
 }
 
-.banner h2,
-.banner p {
+/* Translucent periwinkle band across the bottom of the photo, carrying the
+   script line. Alpha and colour are the original's exact values. */
+.banner__band {
+  width: 100%;
+  background: rgba(90, 107, 176, 0.28);
+  padding: 0.35em clamp(1.25rem, 4vw, 3rem) 0.5em;
+  text-align: right;
+}
+
+.banner__band p {
   font-family: var(--font-script);
   font-weight: normal;
-  font-size: calc(clamp(2.5rem, 1rem + 6vw, 4.8125rem) * var(--script-scale));  /* -> 77px */
+  font-size: calc(var(--banner-script-size) * var(--script-scale));
   line-height: 1.05;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.02em;   /* tighter than the wordmark, to help it fit */
   color: var(--white);
   margin: 0;
   text-shadow: 0 2px 18px rgba(40, 48, 80, 0.35);
@@ -332,6 +371,38 @@ p { margin: 0 0 1.25rem; }
 .figure-soft img {
   border-radius: 10px;
   box-shadow: 0 10px 32px rgba(82, 96, 152, 0.2);
+}
+
+/* Small image floated into the running text, as the original had it at
+   left:703px in the 980px canvas — i.e. hard right of the column. The source
+   photo is portrait; the original cropped it to a near-square 168x172. */
+.figure-inline {
+  float: right;
+  width: clamp(140px, 17vw, 200px);
+  margin: 0.4rem 0 1.25rem clamp(1.25rem, 3vw, 2.5rem);
+}
+.figure-inline img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 168 / 172;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 10px 32px rgba(82, 96, 152, 0.2);
+}
+
+/* Contain the float so the buttons below can't ride up beside it */
+.prose::after {
+  content: '';
+  display: block;
+  clear: both;
+}
+
+@media (max-width: 600px) {
+  .figure-inline {
+    float: none;
+    width: min(60%, 220px);
+    margin: 1.5rem auto;
+  }
 }
 
 /* --- Buttons -------------------------------------------------------------- */
@@ -465,6 +536,8 @@ p { margin: 0 0 1.25rem; }
   padding: 3rem var(--gutter);
   background: var(--white);
   border-top: 1px solid rgba(156, 168, 216, 0.4);
+  max-width: var(--measure);
+  margin-inline: auto;
 }
 
 .site-footer p { margin: 0 0 0.5rem; }

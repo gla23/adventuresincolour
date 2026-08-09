@@ -15,17 +15,24 @@
 <link rel="apple-touch-icon" href="/assets/img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;family=Julius+Sans+One&amp;family=Poppins:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Parisienne&amp;family=Julius+Sans+One&amp;family=Poppins:wght@400;600&amp;display=swap">
 <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
 
 <a class="skip-link" href="#main">Skip to main content</a>
 
+<div class="gradient-edge gradient-edge--left" aria-hidden="true">
+  <img src="/assets/img/gradient.jpg" alt="" loading="lazy">
+</div>
+<div class="gradient-edge gradient-edge--right" aria-hidden="true">
+  <img src="/assets/img/gradient.jpg" alt="" loading="lazy">
+</div>
+
 <header class="site-header">
+  <p class="site-signature">Aliss Andersen</p>
   <p class="site-title"><a href="/">Adventures in Colour</a></p>
   <p class="site-tagline">seasonal Colour analysis in exeter and beyond</p>
-  <p class="site-signature">Aliss Andersen</p>
 
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
   <nav class="site-nav" id="site-nav" aria-label="Main">
@@ -39,18 +46,11 @@
   </nav>
 </header>
 
-<section class="banner">
-  <p>colourful things coming your way</p>
-</section>
-
 <main id="main" class="page">
 
-  <div class="gradient-edge gradient-edge--left" aria-hidden="true">
-    <img src="/assets/img/gradient.jpg" alt="" loading="lazy">
-  </div>
-  <div class="gradient-edge gradient-edge--right" aria-hidden="true">
-    <img src="/assets/img/gradient.jpg" alt="" loading="lazy">
-  </div>
+  <section class="banner">
+    <div class="banner__band"><p>Colourful things coming your way</p></div>
+  </section>
 
   <div class="content wrap">
     <div class="split split--media-first">
@@ -60,20 +60,33 @@
       <div>
         <h1>Get in touch!</h1>
         <p>Whether you can&rsquo;t wait to get started and are ready to book your consultation, or are just a little curious and want to find out more, I&rsquo;d love to hear from you.</p>
-        <p>Fill in the form below with any questions or to chat about booking a consultation, or simply drop me an email at
+        <!-- Reworded while the form is hidden. Original wording, for when it
+             comes back: "Fill in the form below with any questions or to chat
+             about booking a consultation, or simply drop me an email at ..." -->
+        <p>For any questions, or to chat about booking a consultation, drop me an email at
           <a href="mailto:aliss@adventuresincolour.co.uk">aliss@adventuresincolour.co.uk</a>.</p>
       </div>
     </div>
 
+    <!-- =====================================================================
+         HIDDEN: the message form, parked until it's connected to Formspree.
+
+         It's wrapped in <template>, so the markup below stays in the source
+         but the browser doesn't render it and the fields are inert. A plain
+         HTML comment wouldn't work here — the block contains comments of its
+         own, and those can't nest.
+
+         TO BRING IT BACK:
+           1. Put your Formspree endpoint in the form's action (replace
+              YOUR_FORM_ID). See README for the setup.
+           2. Delete the <template> and </template> tags below.
+           3. Restore the intro wording above, which currently doesn't
+              mention a form.
+         ===================================================================== -->
+    <template id="contact-form-section">
     <div class="prose panel">
       <h2>Send me a message</h2>
 
-      <!-- ===================================================================
-           CONFIGURE ME: replace the action URL with your own Formspree
-           endpoint (https://formspree.io/f/xxxxxxxx). Until you do, the form
-           stays disabled and visitors are shown the email address instead.
-           See README.md for the two-minute setup.
-           =================================================================== -->
       <form class="contact-form"
             id="contact-form"
             action="https://formspree.io/f/YOUR_FORM_ID"
@@ -112,6 +125,7 @@
         <a href="mailto:aliss@adventuresincolour.co.uk">aliss@adventuresincolour.co.uk</a>.
       </p>
     </div>
+    </template>
   </div>
 </main>
 
