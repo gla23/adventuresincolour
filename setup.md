@@ -47,7 +47,7 @@ Colours, fonts and spacing all come from custom properties at the top of
 ### Fonts
 
 The original Wix site used three commercially licensed fonts. Their EULAs
-don't permit shipping the binaries in a public repo, so the site currently uses
+don't permit shipping the binaries in a public repo, so two of them have
 open-licence stand-ins from Google Fonts, picked to match the originals'
 structure rather than just their vibe:
 
@@ -55,9 +55,9 @@ structure rather than just their vibe:
 | ------------------- | --------------------------------- | ------------------- | ------------------------------------------------------------------------------------------- |
 | Garet Book          | Type Forward, all rights reserved | **Poppins**         | Both geometric with a single-storey `a` and a circular `o`                                  |
 | Duase Light Display | Álvaro Thomaz, MyFonts EULA       | **Julius Sans One** | Light, wide, and unicase — Duase's lowercase sit at cap height, and Julius does the same    |
-| Thesignature        | Khurasan, all rights reserved     | **Great Vibes**     | Slanted script with looped ascenders, heavy enough to stay legible in white over the banner |
+| Thesignature        | Khurasan, see below               | **SVG artwork**     | Original lettering, outlined; no font file in the repo                                      |
 
-They're loaded from the Google Fonts CDN via a `<link>` in each page's
+The stand-ins are loaded from the Google Fonts CDN via a `<link>` in each page's
 `<head>`. To swap any of them, change the `<link>` and the matching
 `--font-*` token in `assets/css/style.css` — nothing else references the font
 names.
@@ -67,10 +67,17 @@ original site rendered body copy in it. Body text here is Poppins 400 instead,
 because 300 at this size can look weak on Windows. If you want the airier
 original feel, add `300` to the `<link>` and set `font-weight: 300` on `body`.
 
-Two knobs exist because the stand-ins aren't metrically identical:
-`--script-scale` (Great Vibes is optically smaller than Thesignature, so
-script headings are scaled up 15%) and `--weight-bold` (Poppins 600 reads
-closer to Garet Book than a full 700).
+`--weight-bold` is 600 because Poppins 600 reads closer to Garet Book than a
+full 700.
+
+**Script lines.** "Aliss Andersen" and "Colourful things coming your way" are
+Thesignature lettering converted to outlines: `assets/img/signature.svg` and
+`assets/img/banner-script.svg`. Changing the wording means generating a new
+SVG and updating the `alt` text on every page. Source:
+[Thesignature on FontSpace](https://www.fontspace.com/thesignature-font-f86307),
+whose description says it is free "for personal use and commercial use". Its
+"License Info" line says "Freeware, commercial use requires donation"; we've
+taken the description as the correct one.
 
 **Going back to the original fonts** is a one-line change per font _if_ you
 clear the licensing — see "Known gaps" below.
@@ -168,10 +175,11 @@ Run `./tools/fetch-missing-images.sh` to pull the full-resolution originals from
 the Wix CDN (still serving them at the time of writing), then update the
 `.banner` rule in `assets/css/style.css`.
 
-**The original fonts are not in this repo.** Garet Book, Duase Light Display
-and Thesignature are commercially licensed; serving them from the site is
+**The original fonts are not in this repo.** Garet Book and Duase Light Display
+are commercially licensed, and Thesignature's page doesn't mention
+redistribution; serving them from the site is
 normal licensed use, but committing the binaries to a public repo is
-redistribution, which their EULAs don't allow. The font files are still in the
+redistribution, which needs permission. The font files are still in the
 Wix export on disk (`static.wixstatic.com/ufonts/`) if you clear the licensing
 and want them back. Two of the three foundries are directly contactable —
 Khurasan at khurasantype@gmail.com, Type Forward via typeforward.com; the

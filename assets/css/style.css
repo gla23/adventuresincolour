@@ -14,13 +14,12 @@
      Duase Light Display-> Julius Sans One  light, wide, and unicase: its
                                             lowercase sit at cap height, the
                                             defining trait of Duase
-     Thesignature       -> Parisienne       slanted signature script with
-                                            clear, legible capitals. Great
-                                            Vibes was tried first but its swash
-                                            capitals obscure the initials, and
-                                            this is a person's name.
+   Thesignature is still used, but only as outlined SVG artwork for the two
+   script lines (assets/img/signature.svg and banner-script.svg), so no font
+   file is distributed. Source and licence page:
+   https://www.fontspace.com/thesignature-font-f86307
 
-   Loaded via the <link> in each page's <head>. See README for swapping these
+   The stand-ins load via the <link> in each page's <head>. See setup.md for swapping these
    or moving to self-hosted files.
    ------------------------------------------------------------------------- */
 
@@ -38,20 +37,19 @@
   --white:         #FFFFFF;
 
   --font-display: 'Julius Sans One', 'Poppins', system-ui, sans-serif;
-  --font-script:  'Parisienne', cursive;
   --font-body:    'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  /* Parisienne is optically smaller than Thesignature was, so the script
-     lines need a nudge to hold the same presence. */
-  --script-scale: 1.08;
-  /* Banner line — sized to sit on a single line at full width */
-  --banner-script-size: clamp(1.6rem, 0.6rem + 3.4vw, 3.75rem);
+  /* Script line sizes. The SVG lettering has no extra letter-spacing, so these
+     are larger than the original's 59px/77px. Banner tops out at 745px wide,
+     matching the original. */
+  --signature-size:     clamp(3.7rem, 1.9rem + 6.8vw, 6.6rem);
+  --banner-script-size: clamp(2rem, 0.8rem + 6.4vw, 5.725rem);
 
   --weight-bold: 600;   /* Poppins 600 reads closer to Garet Book than 700 */
 
   /* Signature placement, from the original's 129px offset in an 859px box */
   --signature-offset:  -9%;
-  --signature-overlap: -0.32em;   /* negative: title tucks under the script */
+  --signature-overlap: -0.28em;   /* negative: title tucks under the script */
 
   --measure: 1100px;   /* max content width */
   --gutter: clamp(1.25rem, 5vw, 3rem);
@@ -184,15 +182,16 @@ a { color: var(--indigo); }
 .site-signature {
   position: relative;
   left: var(--signature-offset);
-  font-family: var(--font-script);
-  font-weight: normal;
-  font-size: calc(clamp(2rem, 1rem + 4vw, 3.6875rem) * var(--script-scale));  /* -> 59px */
+  font-size: var(--signature-size);
   line-height: 1;
-  letter-spacing: 0.05em;
   color: var(--periwinkle);
   margin: 0 0 var(--signature-overlap);
   z-index: 2;
 }
+
+/* The script SVGs are drawn at 1000 units per em, so this is the size the
+   lettering would be as live text at the parent's font-size. */
+.site-signature img { width: 4.65em; margin-inline: auto; }
 
 /* Straight stack on narrow screens — the offset only reads as intentional
    when there's room for it. */
@@ -290,14 +289,15 @@ a { color: var(--indigo); }
 }
 
 .banner__band p {
-  font-family: var(--font-script);
-  font-weight: normal;
-  font-size: calc(var(--banner-script-size) * var(--script-scale));
+  font-size: var(--banner-script-size);
   line-height: 1.05;
-  letter-spacing: 0.02em;   /* tighter than the wordmark, to help it fit */
   color: var(--white);
   margin: 0;
-  text-shadow: 0 2px 18px rgba(40, 48, 80, 0.35);
+}
+.banner__band img {
+  width: 8.134em;
+  margin-left: auto;
+  filter: drop-shadow(0 2px 9px rgba(40, 48, 80, 0.35));
 }
 
 /* --- Page body ------------------------------------------------------------ */
